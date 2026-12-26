@@ -1,0 +1,15 @@
+[
+  {
+    "id": "clip-01",
+    "title": "[KINO NOMI]",
+    "episode": "[SAHNA YOKI QISM]",
+    "level": "[DARAJA: A2 / B1 / B2]",
+    "duration": "[01:20]",
+    "video": "videos/clip-01.mp4",
+    "subtitles": "videos/clip-01.srt",
+    "cues": [
+      { "start": 0.0, "end": 2.8, "text": "Example sentence one." },
+      { "start": 3.1, "end": 5.9, "text": "Example sentence two." }
+    ]
+  }
+]

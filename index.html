@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kino bilan inglizcha dictation | [SAYT NOMI]</title>
+  <meta name="description" content="Kinolardagi har bir gapni eshitib yozing: gap oxirida avtomatik to‘xtaydigan sokin inglizcha dictation mashq maydoni.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324455E'/%3E%3Cpath d='M22 18h20v28L32 38l-10 8V18z' fill='none' stroke='%23F2F0EC' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       Tokens — Warm stone notebook, cinema slate, muted indigo
+       ============================================================ */
+    :root {
+      --ground: #F2F0EC;
+      --surface: #F9F8F5;
+      --ink: #1B1F26;
+      --ink-muted: #525864;
+      --accent: #24455E;
+      --accent-hover: #1B364B;
+      --accent-ink: #F7F6F2;
+
+      --dark-bg: #181C22;
+      --dark-surface: #20262E;
+      --dark-ink: #F2F0EC;
+      --dark-muted: #B6BDC9;
+      --dark-rule: rgba(242, 240, 236, 0.16);
+
+      --rule: rgba(27, 31, 38, 0.14);
+      --rule-strong: rgba(27, 31, 38, 0.28);
+
+      --ok: #1E563B;
+      --ok-bg: rgba(30, 86, 59, 0.10);
+      --err: #8E2A2A;
+      --err-bg: rgba(142, 42, 42, 0.09);
+      --warn: #7A4E10;
+      --warn-bg: rgba(122, 78, 16, 0.09);
+
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --container: 1120px;
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2rem;
+      --space-5: 2.5rem;
+      --space-6: 3rem;
+      --space-7: 3.5rem;
+      --space-8: 4rem;
+      --space-10: 5rem;
+      --space-12: 6rem;
+      --space-14: 7rem;
+
+      --ease: 180ms cubic-bezier(0.2, 0.6, 0.2, 1);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+
+      color-scheme: light;
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--ground);
+      accent-color: var(--accent);
+      text-align: start;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    img, video, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    h1, h2, h3, p, ul, ol, figure, blockquote {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    p {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--ease), opacity var(--ease);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :where(a, button, input, select, textarea, summary):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .dark-band :where(a, button, input, select, textarea, summary):focus-visible {
+      outline-color: var(--dark-ink);
+    }
+
+    /* Accessibility utility */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: var(--space-2);
+      inset-inline-start: var(--space-2);
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Layout container */
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        width: min(100% - 4rem, var(--container));
+      }
+    }
+
+    .section {
+      padding-block: var(--space-7);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: var(--space-12);
+      }
+    }
+
+    .section + .section-ruled {
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 2.75rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color var(--ease), color var(--ease), border-color var(--ease), opacity var(--ease);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .btn-ghost {
+      color: var(--ink-muted);
+      border-color: transparent;
+      padding-inline: 0.75rem;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--ink);
+      background: rgba(27, 31, 38, 0.06);
+    }
+
+    .btn-dark-outline {
+      color: var(--dark-ink);
+      border-color: var(--dark-rule);
+      background: transparent;
+    }
+
+    .btn-dark-outline:hover:not(:disabled) {
+      border-color: var(--dark-ink);
+      background: rgba(242, 240, 236, 0.08);
+    }
+
+    .btn-dark-primary {
+      background: var(--dark-ink);
+      color: var(--dark-bg);
+      border-color: var(--dark-ink);
+    }
+
+    .btn-dark-primary:hover:not(:disabled) {
+      background: #FFFFFF;
+    }
+
+    .btn-icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex: none;
+    }
+
+    /* ============================================================
+       Header
+       ============================================================ */
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--ground);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-block: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .site-nav ul {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+      list-style: none;
+      padding: 0;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding-inline: 0.45rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover {
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .brand {
+        font-size: 1.1875rem;
+      }
+
+      .site-nav ul {
+        gap: var(--space-2);
+      }
+
+      .site-nav a {
+        padding-inline: 0.5rem;
+        font-size: 0.9375rem;
+      }
+    }
+
+    /* ============================================================
+       Hero — quiet text + single arched editorial photo
+       ============================================================ */
+    .hero {
+      padding-block: var(--space-7);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-block: var(--space-10) var(--space-12);
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: var(--space-10);
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .hero-title {
+      font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.625rem);
+      line-height: 1.08;
+      max-width: 14ch;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+
+    .hero-cta {
+      margin-top: var(--space-1);
+      padding-inline: 1.625rem;
+      min-block-size: 3rem;
+    }
+
+    /* One memorable shape: arched photograph */
+    .hero-media {
+      justify-self: center;
+      width: min(100%, 400px);
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 999px 999px 0 0;
+      background-color: #DFDCD4;
+    }
+
+    @media (min-width: 860px) {
+      .hero-media {
+        justify-self: end;
+        width: min(100%, 420px);
+      }
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 78%;
+    }
+
+    /* ============================================================
+       Dictation Studio (#mashq)
+       ============================================================ */
+    .studio-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: var(--space-4);
+    }
+
+    .studio-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .studio-meta {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .studio-layout {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    /* Player frame */
+    .stage {
+      position: relative;
+      width: 100%;
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage.is-video {
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .stage.is-audio {
+      min-block-size: 13.5rem;
+      padding: var(--space-4) var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      .stage.is-audio {
+        min-block-size: 17rem;
+        padding: var(--space-6) var(--space-4);
+      }
+    }
+
+    .stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0E1115;
+      border-radius: var(--radius-md);
+    }
+
+    .yt-wrap {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .yt-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      border-radius: var(--radius-md);
+    }
+
+    #yt-fallback {
+      width: 100%;
+      height: 100%;
+      background: var(--dark-bg);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .meta-link {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      color: var(--ink-muted);
+    }
+
+    .meta-link:hover {
+      color: var(--ink);
+    }
+
+    .stage video[hidden],
+    .stage-audio[hidden],
+    .yt-wrap[hidden] {
+      display: none;
+    }
+
+    .stage-audio {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.75rem;
+    }
+
+    .stage-counter {
+      font-family: var(--font-display);
+      font-size: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--dark-ink);
+    }
+
+    .stage-label {
+      font-size: 0.9375rem;
+      color: var(--dark-muted);
+      max-width: 42ch;
+    }
+
+    .stage-state {
+      font-size: 0.875rem;
+      color: var(--dark-ink);
+      margin-top: 0.25rem;
+    }
+
+    /* Transport controls */
+    .transport {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .transport-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .transport-group .btn {
+        padding-inline: 0.875rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    .speed-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .speed-select {
+      min-block-size: 2.75rem;
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 2.75rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .progress-wrap progress {
+      flex: 1;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      height: 0.375rem;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(27, 31, 38, 0.12);
+      accent-color: var(--accent);
+      overflow: hidden;
+    }
+
+    .progress-wrap progress::-webkit-progress-bar {
+      background-color: rgba(27, 31, 38, 0.12);
+      border-radius: 999px;
+    }
+
+    .progress-wrap progress::-webkit-progress-value {
+      background-color: var(--accent);
+      border-radius: 999px;
+    }
+
+    .progress-wrap progress::-moz-progress-bar {
+      background-color: var(--accent);
+      border-radius: 999px;
+    }
+
+    .progress-text {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Fallback styling when accent-color is unsupported */
+    @supports not (accent-color: #24455E) {
+      progress {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+      }
+
+      progress::-webkit-progress-bar {
+        background-color: rgba(27, 31, 38, 0.12);
+        border-radius: 999px;
+      }
+
+      progress::-webkit-progress-value {
+        background-color: var(--accent);
+        border-radius: 999px;
+      }
+
+      progress::-moz-progress-bar {
+        background-color: var(--accent);
+        border-radius: 999px;
+      }
+
+      .check-label input[type="checkbox"] {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+      }
+
+      .check-label span {
+        position: relative;
+        padding-inline-start: 1.75rem;
+      }
+
+      .check-label span::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+        width: 1.125rem;
+        height: 1.125rem;
+        border: 1.5px solid var(--rule-strong);
+        border-radius: 3px;
+        background: var(--surface);
+      }
+
+      .check-label input[type="checkbox"]:checked + span::before {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .check-label input[type="checkbox"]:checked + span::after {
+        content: "✓";
+        position: absolute;
+        inset-inline-start: 0.22rem;
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--accent-ink);
+      }
+
+      .check-label input[type="checkbox"]:focus-visible + span::before {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    }
+
+    /* Dictation form */
+    .dictation-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .dictation-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+    }
+
+    .dictation-label {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .dictation-hint {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.125rem 0.75rem;
+    }
+
+    .hint-item {
+      white-space: nowrap;
+    }
+
+    .dictation-input {
+      width: 100%;
+      min-block-size: 5.5rem;
+      padding: 0.95rem 1.1rem;
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+      transition: border-color var(--ease), background-color var(--ease);
+    }
+
+    .dictation-input::placeholder {
+      color: #6B7280;
+    }
+
+    .dictation-input:hover {
+      border-color: var(--ink);
+    }
+
+    .dictation-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .form-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hint-box {
+      padding: 0.875rem 1rem;
+      background: var(--warn-bg);
+      border-inline-start: 3px solid var(--warn);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .hint-box[hidden],
+    .feedback-panel[hidden] {
+      display: none;
+    }
+
+    /* Diff feedback panel */
+    .feedback-panel {
+      padding: 1.125rem 1.25rem;
+      border: 1px solid var(--rule);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .feedback-panel.is-ok {
+      border-inline-start-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .feedback-panel.is-partial {
+      border-inline-start-color: var(--err);
+      background: var(--err-bg);
+    }
+
+    .feedback-panel.is-warn {
+      border-inline-start-color: var(--warn);
+      background: var(--warn-bg);
+    }
+
+    .feedback-summary {
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .diff-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.375rem 0.5rem;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+    }
+
+    .tok {
+      display: inline-block;
+      padding: 0.06rem 0.3rem;
+      border-radius: 3px;
+    }
+
+    .tok-ok {
+      color: var(--ok);
+      border-bottom: 2px solid var(--ok);
+      font-weight: 500;
+    }
+
+    .tok-wrong {
+      color: var(--err);
+      background: rgba(142, 42, 42, 0.08);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .tok-miss {
+      color: var(--ink-muted);
+      border-bottom: 2px dashed var(--err);
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+    }
+
+    .tok-reveal {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      font-weight: 500;
+    }
+
+    .tok-extra {
+      color: var(--warn);
+      border-bottom: 1.5px dotted var(--warn);
+      text-decoration: line-through;
+    }
+
+    .answer-row {
+      padding-top: 0.625rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .answer-row strong {
+      font-weight: 600;
+    }
+
+    .settings-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 1.5rem;
+      padding-top: 0.25rem;
+    }
+
+    /* Collapsible sentence outline */
+    .cue-disclosure {
+      border-top: 1px solid var(--rule);
+      padding-top: var(--space-2);
+    }
+
+    .cue-disclosure summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 2.75rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .cue-disclosure summary:hover {
+      color: var(--ink);
+    }
+
+    .cue-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .cue-list li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cue-jump {
+      width: 100%;
+      min-block-size: 2.75rem;
+      padding: 0.625rem 0.5rem;
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      text-align: start;
+      cursor: pointer;
+      transition: background-color var(--ease);
+    }
+
+    .cue-jump:hover {
+      background: rgba(27, 31, 38, 0.04);
+    }
+
+    .cue-jump[aria-current="true"] {
+      background: rgba(36, 69, 94, 0.08);
+      font-weight: 500;
+    }
+
+    .cue-jump-time {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cue-jump-status {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .cue-jump-status.is-done {
+      color: var(--ok);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       Library — Dark Screening Room Contrast Band (#videolar)
+       ============================================================ */
+    .dark-band {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+    }
+
+    .library-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .library-lead {
+      color: var(--dark-muted);
+      max-width: 52ch;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .catalog-list {
+      list-style: none;
+      padding: 0;
+      border-top: 1px solid var(--dark-rule);
+    }
+
+    .catalog-item {
+      border-bottom: 1px solid var(--dark-rule);
+      padding-block: 1.25rem;
+      display: grid;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .catalog-item {
+        grid-template-columns: 7rem minmax(0, 1.8fr) 7rem 7rem auto;
+      }
+    }
+
+    .catalog-tag {
+      font-size: 0.875rem;
+      color: var(--dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .catalog-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--dark-ink);
+      line-height: 1.3;
+    }
+
+    .catalog-sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--dark-muted);
+      margin-top: 0.25rem;
+    }
+
+    .catalog-detail {
+      font-size: 0.875rem;
+      color: var(--dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .catalog-status {
+      font-size: 0.875rem;
+      color: var(--dark-muted);
+      justify-self: start;
+    }
+
+    @media (min-width: 720px) {
+      .catalog-status {
+        justify-self: end;
+      }
+    }
+
+    /* ============================================================
+       How it works / About (#haqida)
+       ============================================================ */
+    .steps-grid {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+      border-top: 1px solid var(--rule);
+      padding-top: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-6);
+      }
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .step-num {
+      font-size: 0.875rem;
+      color: var(--accent);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-title {
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+
+    .step-text {
+      color: var(--ink-muted);
+      font-size: 0.96875rem;
+      max-width: 34ch;
+    }
+
+    /* ============================================================
+       Footer / Contact
+       ============================================================ */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-block: var(--space-6);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.1875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-note {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-contacts span,
+    .footer-contacts a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.25rem;
+    }
+
+    .footer-contacts a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* ============================================================
+       Native Modal Dialogs
+       ============================================================ */
+    dialog:modal {
+      width: min(calc(100% - 2rem), 38rem);
+      max-height: 92dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: var(--space-3);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      background: var(--ground);
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      dialog:modal {
+        padding: var(--space-4);
+      }
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(24, 28, 34, 0.58);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: var(--space-2);
+    }
+
+    .dialog-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .dialog-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .field label {
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .field-note {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .field input[type="text"],
+    .field input[type="file"],
+    .field textarea {
+      width: 100%;
+      min-block-size: 2.75rem;
+      padding: 0.625rem 0.75rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.9375rem;
+    }
+
+    .field textarea {
+      min-block-size: 5rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .dialog-error {
+      color: var(--err);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .dialog-error[hidden] {
+      display: none;
+    }
+
+    .dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Inline cue editor rows */
+    .cue-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 40dvh;
+      overflow-y: auto;
+      padding-inline-end: 0.25rem;
+    }
+
+    .cue-editor-row {
+      display: grid;
+      grid-template-columns: 5rem 5rem minmax(0, 1fr) auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .cue-editor-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cue-editor-row .cue-edit-text {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .cue-editor-row input {
+      min-block-size: 2.5rem;
+      padding: 0.375rem 0.5rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-helper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Asosiy mazmunga o‘tish</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top">[SAYT NOMI]</a>
+      <nav class="site-nav" aria-label="Asosiy menyu">
+        <ul>
+          <li><a href="#mashq">Mashq</a></li>
+          <li><a href="#videolar">Videolar</a></li>
+          <li><a href="#haqida">Haqida</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Kinolardagi har bir gapni eshitib yozing.</h1>
+          <p class="hero-lead">
+            Video har bir gap tugaganda o‘zi to‘xtaydi. Eshitganingizni ingliz tilida yozing, so‘zma-so‘z tekshiring va tushunmagan joyni qayta tinglang.
+          </p>
+          <a class="btn btn-primary hero-cta" href="#mashq">Mashqni boshlash</a>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="assets/hero.jpg"
+            alt="Tinch ish stoli: quloqchin, ochiq daftar, ruchka va noutbuk"
+            width="864"
+            height="1152"
+            fetchpriority="high"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <!-- Dictation Studio -->
+    <section class="section section-ruled" id="mashq">
+      <div class="container">
+        <div class="studio-head">
+          <div class="studio-title-group">
+            <h2 class="section-title">Mashq xonasi</h2>
+            <div class="studio-meta">
+              <span id="active-title">Avengers: Doomsday — Final Trailer</span>
+              <span aria-hidden="true">·</span>
+              <span id="active-mode">YouTube (rasmiy treyler)</span>
+              <span aria-hidden="true">·</span>
+              <span id="active-counter">1 / 18</span>
+              <a id="active-source-link" class="meta-link" href="https://www.youtube.com/watch?v=Wb8Tq_HD4E8" target="_blank" rel="noopener noreferrer" hidden>YouTube’da ochish</a>
+            </div>
+          </div>
+          <div class="studio-actions">
+            <button type="button" class="btn btn-secondary" id="open-upload-btn">Video yuklash</button>
+            <button type="button" class="btn btn-ghost" id="open-cues-btn" hidden>Gaplarni tahrirlash</button>
+          </div>
+        </div>
+
+        <div class="studio-layout">
+          <!-- Video / YouTube / Audio stage -->
+          <div class="stage is-video" id="media-stage">
+            <video id="video-player" playsinline preload="metadata" width="1280" height="720" hidden></video>
+            <div class="yt-wrap" id="yt-player-wrap" hidden>
+              <div id="yt-player"></div>
+            </div>
+            <div class="stage-audio" id="yt-fallback" hidden>
+              <p class="stage-label" id="yt-fallback-msg"></p>
+              <a class="btn btn-dark-outline" id="yt-fallback-link" href="https://www.youtube.com/watch?v=Wb8Tq_HD4E8" target="_blank" rel="noopener noreferrer">YouTube’da ochish</a>
+            </div>
+            <div class="stage-audio" id="audio-stage" hidden>
+              <p class="stage-counter" id="audio-counter">01 / 05</p>
+              <p class="stage-label" id="audio-caption">
+                Kino videolaringizni qo‘shguningizcha, bu ovozli namuna orqali gapma-gap dictation jarayonini sinab ko‘rishingiz mumkin.
+              </p>
+              <p class="stage-state" id="audio-state" aria-live="polite">Eshitishga tayyor</p>
+            </div>
+          </div>
+
+          <!-- Transport bar -->
+          <div class="transport">
+            <div class="transport-row">
+              <div class="transport-group">
+                <button type="button" class="btn btn-primary" id="play-sentence-btn">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                  <span id="play-btn-label">Gapni eshitish</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="prev-sentence-btn" aria-label="Oldingi gap">
+                  Oldingi
+                </button>
+                <button type="button" class="btn btn-secondary" id="next-sentence-btn" aria-label="Keyingi gap">
+                  Keyingi
+                </button>
+              </div>
+
+              <div class="transport-group">
+                <button type="button" class="btn btn-secondary" id="mute-btn" aria-pressed="false">
+                  <span id="mute-btn-label">Ovoz</span>
+                </button>
+
+                <label class="speed-control" for="speed-select">
+                  <span>Tezlik</span>
+                  <select id="speed-select" class="speed-select">
+                    <option value="0.75">0.75×</option>
+                    <option value="0.9">0.9×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                  </select>
+                </label>
+
+                <label class="check-label" for="auto-pause-toggle">
+                  <input type="checkbox" id="auto-pause-toggle" checked>
+                  <span>Gap oxirida to‘xtatish</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="progress-wrap">
+              <label for="session-progress" class="visually-hidden">Mashq jarayoni</label>
+              <progress id="session-progress" max="5" value="0">0 / 5</progress>
+              <span class="progress-text" id="progress-text">0 / 5 bajarildi</span>
+            </div>
+          </div>
+
+          <!-- Dictation input & checking -->
+          <form class="dictation-form" id="dictation-form" novalidate>
+            <div class="dictation-label-row">
+              <label for="dictation-input" class="dictation-label">Eshitgan gapingizni yozing</label>
+              <span class="dictation-hint" id="dictation-hint">
+                <span class="hint-item">Enter — tekshirish</span>
+                <span class="hint-item">Alt+R — qayta tinglash</span>
+                <span class="hint-item">Alt+H — yordam</span>
+              </span>
+            </div>
+
+            <textarea
+              id="dictation-input"
+              class="dictation-input"
+              lang="en"
+              rows="2"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              placeholder="Ingliz tilidagi gapni shu yerga yozing..."
+              aria-describedby="dictation-hint dictation-feedback"
+            ></textarea>
+
+            <div class="form-actions">
+              <div class="form-actions-group">
+                <button type="submit" class="btn btn-primary" id="check-btn">Tekshirish</button>
+                <button type="button" class="btn btn-secondary" id="hint-btn">So‘z qo‘shish</button>
+                <button type="button" class="btn btn-ghost" id="reveal-btn">Javobni ko‘rish</button>
+              </div>
+
+              <label class="check-label" for="strict-mode-toggle">
+                <input type="checkbox" id="strict-mode-toggle">
+                <span>Tinish belgilarini tekshirish</span>
+              </label>
+            </div>
+
+            <div class="hint-box" id="hint-box" aria-live="polite" hidden></div>
+
+            <div class="feedback-panel" id="dictation-feedback" aria-live="polite" hidden>
+              <p class="feedback-summary" id="feedback-summary"></p>
+              <div class="diff-line" id="diff-line" lang="en"></div>
+              <div class="answer-row" id="answer-row" hidden>
+                <strong>Asl gap:</strong> <span id="answer-text" lang="en"></span>
+              </div>
+            </div>
+          </form>
+
+          <!-- Collapsible sentence jump list -->
+          <details class="cue-disclosure" id="cue-disclosure">
+            <summary id="cue-disclosure-summary">Gaplar ro‘yxati (5)</summary>
+            <ol class="cue-list" id="cue-list"></ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Library (Dark Contrast Band) -->
+    <section class="section dark-band" id="videolar">
+      <div class="container">
+        <div class="library-head">
+          <div>
+            <h2 class="section-title">Videolar katalogi</h2>
+            <p class="library-lead">
+              Menga yuboradigan kino parchalari shu ro‘yxatga joylashtiriladi. Hozircha o‘z kompyuteringizdagi istalgan videoni ochib sinashingiz mumkin.
+            </p>
+          </div>
+          <button type="button" class="btn btn-dark-outline" id="library-upload-btn">O‘z videongizni yuklash</button>
+        </div>
+
+        <ul class="catalog-list" id="catalog-list"></ul>
+      </div>
+    </section>
+
+    <!-- About / How it works -->
+    <section class="section" id="haqida">
+      <div class="container">
+        <h2 class="section-title">Qanday ishlaydi</h2>
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Gapni eshiting</h3>
+            <p class="step-text">
+              Video har bir gap tugaganda avtomatik to‘xtaydi. Tezlikni 0.75× gacha pasaytirish yoki bir tugma bilan qayta tinglash mumkin.
+            </p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Eshitganingizni yozing</h3>
+            <p class="step-text">
+              Ingliz tilidagi gapni yozing. Biror so‘z qiyin tuyulsa, bitta-bitta so‘zdan yordam oling.
+            </p>
+          </li>
+          <li class="step-item">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Xatolarni solishtiring</h3>
+            <p class="step-text">
+              Yozganingiz asl gap bilan so‘zma-so‘z taqqoslanadi: qaysi so‘z to‘g‘ri, qaysi biri tushib qolgani darhol ko‘rinadi.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="aloqa">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">[SAYT NOMI]</p>
+        <p class="footer-note">
+          Yangi kino qismlarini qo‘shish uchun <code>.mp4</code> video fayli (va bo‘lsa <code>.srt</code> yoki <code>.vtt</code> subtitr) yuborishingiz kifoya.
+        </p>
+      </div>
+      <div class="footer-contacts" aria-label="Aloqa ma’lumotlari">
+        <span>[TELEGRAM]</span>
+        <span>[INSTAGRAM]</span>
+        <span>[EMAIL]</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dialog: Load Local Video & Subtitles -->
+  <dialog id="upload-dialog" closedby="any" aria-labelledby="upload-dialog-title">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="upload-dialog-title">Video yuklash</h1>
+      <button type="button" class="btn btn-ghost" id="close-upload-btn" aria-label="Yopish">Yopish</button>
+    </div>
+
+    <form class="dialog-form" id="upload-form" novalidate>
+      <div class="field">
+        <label for="upload-title">Video nomi</label>
+        <input type="text" id="upload-title" placeholder="Masalan: [KINO NOMI] — 1-sahna">
+      </div>
+
+      <div class="field">
+        <label for="upload-video-file">Video fayli (.mp4, .webm, .mov)</label>
+        <input type="file" id="upload-video-file" accept="video/*,.mp4,.webm,.mov">
+      </div>
+
+      <div class="field">
+        <label for="upload-sub-file">Subtitr fayli (.srt yoki .vtt — ixtiyoriy)</label>
+        <input type="file" id="upload-sub-file" accept=".srt,.vtt,.txt,text/plain">
+        <p class="field-note">Subtitr bo‘lmasa, pastga gaplarni yozishingiz yoki video yuklangach vaqtini belgilashingiz mumkin.</p>
+      </div>
+
+      <div class="field">
+        <label for="upload-sub-text">Yoki gaplarni shu yerga joylashtiring (ixtiyoriy)</label>
+        <textarea id="upload-sub-text" lang="en" placeholder="SRT/VTT matnini yoki har qatorga bitta gap yozing..."></textarea>
+      </div>
+
+      <p class="dialog-error" id="upload-error" role="alert" hidden></p>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" id="cancel-upload-btn">Bekor qilish</button>
+        <button type="submit" class="btn btn-primary">Mashqni ochish</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Cue / Subtitle Timestamp Editor -->
+  <dialog id="cues-dialog" closedby="any" aria-labelledby="cues-dialog-title">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="cues-dialog-title">Gaplar va vaqtlar</h1>
+      <button type="button" class="btn btn-ghost" id="close-cues-btn" aria-label="Yopish">Yopish</button>
+    </div>
+
+    <div class="dialog-form">
+      <div class="inline-helper-bar">
+        <span id="cues-video-time">Joriy vaqt: 00:00.0</span>
+        <button type="button" class="btn btn-secondary" id="add-cue-row-btn">+ Gap qo‘shish</button>
+      </div>
+
+      <div class="cue-editor-list" id="cue-editor-list"></div>
+
+      <p class="field-note">Boshlash va tugash vaqtlarini soniyada kiriting (masalan: 0.0 va 3.4). O‘zgarishlar brauzeringizda saqlanadi.</p>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" id="cancel-cues-btn">Bekor qilish</button>
+        <button type="button" class="btn btn-primary" id="save-cues-btn">Saqlash</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ============================================================
+         Video Catalog
+         When real videos are added to ./videos/, append them here.
+         ============================================================ */
+      const CATALOG = [
+        {
+          id: 'avengers-doomsday-final-trailer',
+          tag: '[KINO 1]',
+          title: 'Avengers: Doomsday — Final Trailer',
+          subtitle: 'Doctor Doom · Marvel Entertainment (rasmiy YouTube treyler)',
+          level: 'B1–B2',
+          duration: '03:16',
+          type: 'youtube',
+          youtubeId: 'Wb8Tq_HD4E8',
+          sourceUrl: 'https://www.youtube.com/watch?v=Wb8Tq_HD4E8',
+          playable: true,
+          cues: [
+            { start: 6, end: 14.5, text: 'We made a choice that we knew was right. Why does it feel so wrong to lie to him?' },
+            { start: 16, end: 23.5, text: 'How’s he ever gonna know who we are unless we tell him? Steven Grant Rogers. Uh-oh.' },
+            { start: 24, end: 27.8, text: 'Do you think that boy doesn’t know who you are?' },
+            { start: 28, end: 36.5, text: 'Every time you walk him to school or kiss him goodnight. You think for an instant he doesn’t know you?' },
+            { start: 44, end: 47.5, text: 'Are you Steve Rogers?' },
+            { start: 53, end: 60.5, text: 'Years ago, we did what was needed to make the world right.' },
+            { start: 64, end: 69.5, text: 'But we didn’t know those choices would have consequences. Holy crap.' },
+            { start: 70, end: 77.5, text: 'Dad, were you a super hero? There were six of us.' },
+            { start: 78, end: 84, text: 'We were called the Avengers.' },
+            { start: 85, end: 93, text: 'All of you have lived stolen lives.' },
+            { start: 95, end: 101.5, text: 'But now you must give them back.' },
+            { start: 106, end: 117.5, text: 'I don’t know what half of you do. I don’t even know who half of you are. Put aside your petty squabbles.' },
+            { start: 118, end: 120.8, text: 'The time has come.' },
+            { start: 121, end: 126.5, text: 'Team up and stand together.' },
+            { start: 127, end: 134.5, text: 'If you can’t find a way to trust them, then I hope you trust me.' },
+            { start: 136, end: 143, text: 'Let’s get started. To me, my X-Men.' },
+            { start: 170, end: 172.8, text: 'That was a good speech back there. Oh, thank you.' },
+            { start: 173, end: 183, text: 'You know, yours felt a little bit average by Cap’s standards. Don’t you think? This doesn’t bother you, does it? You know it does.' }
+          ]
+        },
+        {
+          id: 'sample-audio',
+          tag: '[NAMUNA]',
+          title: 'Kundalik inglizcha iboralar',
+          subtitle: 'Ovozli mashq — brauzer ovoz sintezi bilan',
+          level: 'A2–B1',
+          duration: 'Ovozli',
+          type: 'speech',
+          playable: true,
+          cues: [
+            { start: 0, end: 3, text: 'Could you say that a little more slowly, please?' },
+            { start: 3, end: 6, text: 'I missed the last bus, so I decided to walk home.' },
+            { start: 6, end: 9, text: 'We should leave early if we want to get good seats.' },
+            { start: 9, end: 12, text: "I haven't seen that movie yet, but everyone recommends it." },
+            { start: 12, end: 15, text: 'Let me check my notes and get back to you tomorrow.' }
+          ]
+        },
+        {
+          id: 'slot-2',
+          tag: '[KINO 2]',
+          title: '[KINO NOMI]',
+          subtitle: '[SAHNA YOKI QISM]',
+          level: '[DARAJA]',
+          duration: '[DAVOMIYLIGI]',
+          type: 'placeholder',
+          playable: false,
+          cues: []
+        },
+        {
+          id: 'slot-3',
+          tag: '[KINO 3]',
+          title: '[KINO NOMI]',
+          subtitle: '[SAHNA YOKI QISM]',
+          level: '[DARAJA]',
+          duration: '[DAVOMIYLIGI]',
+          type: 'placeholder',
+          playable: false,
+          cues: []
+        }
+      ];
+
+      /* ============================================================
+         DOM References
+         ============================================================ */
+      const mediaStage = document.getElementById('media-stage');
+      const videoEl = document.getElementById('video-player');
+      const ytWrap = document.getElementById('yt-player-wrap');
+      const ytFallback = document.getElementById('yt-fallback');
+      const ytFallbackMsg = document.getElementById('yt-fallback-msg');
+      const ytFallbackLink = document.getElementById('yt-fallback-link');
+      const activeSourceLink = document.getElementById('active-source-link');
+      const audioStage = document.getElementById('audio-stage');
+      const audioCounter = document.getElementById('audio-counter');
+      const audioCaption = document.getElementById('audio-caption');
+      const audioState = document.getElementById('audio-state');
+
+      const activeTitleEl = document.getElementById('active-title');
+      const activeModeEl = document.getElementById('active-mode');
+      const activeCounterEl = document.getElementById('active-counter');
+
+      const playBtn = document.getElementById('play-sentence-btn');
+      const playBtnLabel = document.getElementById('play-btn-label');
+      const prevBtn = document.getElementById('prev-sentence-btn');
+      const nextBtn = document.getElementById('next-sentence-btn');
+      const muteBtn = document.getElementById('mute-btn');
+      const muteBtnLabel = document.getElementById('mute-btn-label');
+      const speedSelect = document.getElementById('speed-select');
+      const autoPauseToggle = document.getElementById('auto-pause-toggle');
+      const progressBar = document.getElementById('session-progress');
+      const progressText = document.getElementById('progress-text');
+
+      const form = document.getElementById('dictation-form');
+      const inputEl = document.getElementById('dictation-input');
+      const checkBtn = document.getElementById('check-btn');
+      const hintBtn = document.getElementById('hint-btn');
+      const revealBtn = document.getElementById('reveal-btn');
+      const strictToggle = document.getElementById('strict-mode-toggle');
+      const hintBox = document.getElementById('hint-box');
+      const feedbackPanel = document.getElementById('dictation-feedback');
+      const feedbackSummary = document.getElementById('feedback-summary');
+      const diffLine = document.getElementById('diff-line');
+      const answerRow = document.getElementById('answer-row');
+      const answerText = document.getElementById('answer-text');
+
+      const cueDisclosureSummary = document.getElementById('cue-disclosure-summary');
+      const cueListEl = document.getElementById('cue-list');
+      const catalogListEl = document.getElementById('catalog-list');
+
+      const uploadDialog = document.getElementById('upload-dialog');
+      const uploadForm = document.getElementById('upload-form');
+      const uploadTitleInput = document.getElementById('upload-title');
+      const uploadVideoInput = document.getElementById('upload-video-file');
+      const uploadSubInput = document.getElementById('upload-sub-file');
+      const uploadSubText = document.getElementById('upload-sub-text');
+      const uploadError = document.getElementById('upload-error');
+
+      const cuesDialog = document.getElementById('cues-dialog');
+      const cueEditorList = document.getElementById('cue-editor-list');
+      const cuesVideoTime = document.getElementById('cues-video-time');
+      const openCuesBtn = document.getElementById('open-cues-btn');
+
+      /* ============================================================
+         App State
+         ============================================================ */
+      const STORAGE_PREFIX = 'kino-dictation:v1:';
+      let sessionItems = [...CATALOG];
+      let activeItem = sessionItems[0];
+      let currentIndex = 0;
+      let completedMap = new Set();
+      let hintWordCount = 0;
+      let answerRevealed = false;
+      let lastCheckPerfect = false;
+      let lastCheckedText = '';
+      let objectUrl = null;
+      let rafId = null;
+      let pollTimerId = null;
+      let segmentStopTime = null;
+      let seekExpectedAt = null;
+      let seekGuardUntil = 0;
+      let isSpeechPlaying = false;
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytCurrentVideoId = null;
+      let ytApiPromise = null;
+      let ytPendingPlay = false;
+      let isMuted = false;
+      let captionTimers = [];
+
+      /* ============================================================
+         Helpers: Storage, Formatting, Parsing
+         ============================================================ */
+      function storageGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function storageSet(key, value) {
+        try {
+          localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
+        } catch {
+          // Ignore storage quota or privacy-mode errors.
+        }
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Number.isFinite(sec) ? sec : 0);
+        const mins = Math.floor(s / 60);
+        const rem = Math.floor(s % 60);
+        return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function formatTimeDetailed(sec) {
+        const s = Math.max(0, Number.isFinite(sec) ? sec : 0);
+        const mins = Math.floor(s / 60);
+        const rem = (s % 60).toFixed(1).padStart(4, '0');
+        return `${String(mins).padStart(2, '0')}:${rem}`;
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function parseTimestamp(str) {
+        const clean = str.trim().replace(',', '.');
+        const parts = clean.split(':').map(Number);
+        if (parts.some(Number.isNaN)) return null;
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        if (parts.length === 1) return parts[0];
+        return null;
+      }
+
+      function cleanSubtitleLine(raw) {
+        return raw
+          .replace(/<[^>]+>/g, '')
+          .replace(/\{[^}]+\}/g, '')
+          .replace(/^\s*[-–—]\s*/, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function parseSubtitles(text, fallbackDuration = 0) {
+        const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+        if (!normalized) return [];
+
+        const blocks = normalized.split(/\n{2,}/);
+        const parsed = [];
+
+        for (const block of blocks) {
+          const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+          if (!lines.length) continue;
+          if (/^(WEBVTT|NOTE|STYLE|REGION)\b/i.test(lines[0])) continue;
+
+          const timeIdx = lines.findIndex((l) => l.includes('-->'));
+          if (timeIdx !== -1) {
+            const match = lines[timeIdx].match(/(\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3}\s*-->\s*(\d{1,2}:)?\d{1,2}:\d{2}[.,]\d{1,3}/);
+            if (!match) continue;
+            const [startRaw, endRaw] = match[0].split('-->');
+            const start = parseTimestamp(startRaw);
+            const end = parseTimestamp(endRaw);
+            const body = cleanSubtitleLine(lines.slice(timeIdx + 1).join(' '));
+            if (start !== null && end !== null && end > start && body) {
+              parsed.push({ start: Number(start.toFixed(2)), end: Number(end.toFixed(2)), text: body });
+            }
+          }
+        }
+
+        if (parsed.length) return parsed;
+
+        // Fallback: plain lines (optional "00:01 - 00:04 | Sentence")
+        const lines = normalized.split('\n').map((l) => l.trim()).filter(Boolean);
+        const pipeCues = [];
+        let hasPipes = false;
+
+        for (const line of lines) {
+          const pipeMatch = line.match(/^([\d:,.]+)\s*[-–—]+\s*([\d:,.]+)\s*\|\s*(.+)$/);
+          if (pipeMatch) {
+            hasPipes = true;
+            const start = parseTimestamp(pipeMatch[1]);
+            const end = parseTimestamp(pipeMatch[2]);
+            const body = cleanSubtitleLine(pipeMatch[3]);
+            if (start !== null && end !== null && end > start && body) {
+              pipeCues.push({ start: Number(start.toFixed(2)), end: Number(end.toFixed(2)), text: body });
+            }
+          }
+        }
+
+        if (hasPipes && pipeCues.length) return pipeCues;
+
+        const count = lines.length;
+        const perCue = fallbackDuration > 0 ? Math.max(1.5, fallbackDuration / count) : 4;
+        return lines.map((line, i) => ({
+          start: Number((i * perCue).toFixed(2)),
+          end: Number(((i + 1) * perCue).toFixed(2)),
+          text: cleanSubtitleLine(line)
+        })).filter((c) => c.text.length > 0);
+      }
+
+      /* ============================================================
+         Tokenization & LCS Word Diff
+         ============================================================ */
+      function normalizeApostrophes(str) {
+        return str.replace(/[\u2018\u2019\u02BC`]/g, "'");
+      }
+
+      function tokenize(str, strict) {
+        const cleaned = normalizeApostrophes(str).replace(/\s+/g, ' ').trim();
+        if (!cleaned) return [];
+        const rawTokens = cleaned.split(' ');
+        return rawTokens.map((display) => {
+          let key = display;
+          if (!strict) {
+            key = display
+              .toLowerCase()
+              .replace(/^[^a-z0-9']+|[^a-z0-9']+$/gi, '');
+          }
+          return { display, key };
+        }).filter((t) => t.key.length > 0 || strict);
+      }
+
+      function compareSentences(expectedStr, userStr, strict) {
+        const exp = tokenize(expectedStr, strict);
+        const usr = tokenize(userStr, strict);
+
+        const m = exp.length;
+        const n = usr.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+
+        for (let i = m - 1; i >= 0; i -= 1) {
+          for (let j = n - 1; j >= 0; j -= 1) {
+            if (exp[i].key === usr[j].key) {
+              dp[i][j] = 1 + dp[i + 1][j + 1];
+            } else {
+              dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+            }
+          }
+        }
+
+        const result = [];
+        let i = 0;
+        let j = 0;
+        let matched = 0;
+
+        while (i < m && j < n) {
+          if (exp[i].key === usr[j].key) {
+            result.push({ type: 'ok', expected: exp[i].display, actual: usr[j].display });
+            matched += 1;
+            i += 1;
+            j += 1;
+          } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+            result.push({ type: 'miss', expected: exp[i].display });
+            i += 1;
+          } else {
+            result.push({ type: 'extra', actual: usr[j].display });
+            j += 1;
+          }
+        }
+
+        while (i < m) {
+          result.push({ type: 'miss', expected: exp[i].display });
+          i += 1;
+        }
+        while (j < n) {
+          result.push({ type: 'extra', actual: usr[j].display });
+          j += 1;
+        }
+
+        const hasExtra = result.some((t) => t.type === 'extra');
+        const perfect = matched === m && !hasExtra;
+        const pct = m === 0 ? 100 : Math.round((matched / m) * 100);
+        return { result, matched, total: m, pct, perfect };
+      }
+
+      /* ============================================================
+         Media Playback (Video + YouTube IFrame API + SpeechSynthesis)
+         ============================================================ */
+      function ensureYouTubeAPI() {
+        if (window.YT && typeof window.YT.Player === 'function') {
+          return Promise.resolve();
+        }
+        if (ytApiPromise) return ytApiPromise;
+        ytApiPromise = new Promise((resolve, reject) => {
+          const prevCallback = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = () => {
+            if (typeof prevCallback === 'function') prevCallback();
+            resolve();
+          };
+          const script = document.createElement('script');
+          script.src = 'https://www.youtube.com/iframe_api';
+          script.async = true;
+          script.onerror = () => {
+            ytApiPromise = null;
+            reject(new Error('YouTube API yuklanmadi'));
+          };
+          document.head.append(script);
+        });
+        return ytApiPromise;
+      }
+
+      function showYouTubeFallback(message, url) {
+        ytWrap.hidden = true;
+        ytFallback.hidden = false;
+        ytFallbackMsg.textContent = message;
+        if (url) {
+          ytFallbackLink.href = url;
+          ytFallbackLink.hidden = false;
+        } else {
+          ytFallbackLink.hidden = true;
+        }
+      }
+
+      function getClosestYouTubeRate(desired) {
+        const supported = (ytPlayer && typeof ytPlayer.getAvailablePlaybackRates === 'function')
+          ? ytPlayer.getAvailablePlaybackRates()
+          : [0.5, 0.75, 1, 1.25, 1.5, 2];
+        if (!supported || !supported.length) return 1;
+        return supported.reduce((best, r) =>
+          Math.abs(r - desired) < Math.abs(best - desired) ? r : best
+        , supported[0]);
+      }
+
+      function applyPlaybackRate(rate) {
+        if (activeItem.type === 'youtube' && ytPlayer && ytReady) {
+          ytPlayer.setPlaybackRate(getClosestYouTubeRate(rate));
+        } else if (activeItem.type === 'video' || activeItem.type === 'local-video') {
+          videoEl.playbackRate = rate;
+        }
+      }
+
+      function getCurrentMediaTime() {
+        if (activeItem.type === 'youtube' && ytPlayer && ytReady && typeof ytPlayer.getCurrentTime === 'function') {
+          return ytPlayer.getCurrentTime() || 0;
+        }
+        return videoEl.currentTime || 0;
+      }
+
+      function stopLoopTimers() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (pollTimerId !== null) {
+          clearInterval(pollTimerId);
+          pollTimerId = null;
+        }
+      }
+
+      function inferAutoStopTime(now) {
+        const cues = activeItem.cues || [];
+        if (!cues.length) return null;
+        const active = cues[currentIndex];
+        if (active && now >= active.start - 1.5 && now < active.end - 0.1) {
+          return active.end;
+        }
+        // User scrubbed or pressed play on the iframe after a previous sentence ended
+        const containingIdx = cues.findIndex((c) => now >= c.start - 0.5 && now < c.end - 0.1);
+        if (containingIdx !== -1) {
+          if (containingIdx !== currentIndex) {
+            currentIndex = containingIdx;
+            resetAttemptUI();
+            renderStudioHeader();
+          }
+          return cues[containingIdx].end;
+        }
+        const nextIdx = cues.findIndex((c) => c.start > now);
+        if (nextIdx !== -1) {
+          if (nextIdx !== currentIndex) {
+            currentIndex = nextIdx;
+            resetAttemptUI();
+            renderStudioHeader();
+          }
+          return cues[nextIdx].end;
+        }
+        return null;
+      }
+
+      function startYouTubeWatcher() {
+        stopLoopTimers();
+        pollTimerId = setInterval(() => {
+          if (activeItem.type !== 'youtube' || !ytPlayer || !ytReady) {
+            stopLoopTimers();
+            return;
+          }
+          if (typeof ytPlayer.getPlayerState !== 'function' || typeof ytPlayer.getCurrentTime !== 'function') {
+            return;
+          }
+          const state = ytPlayer.getPlayerState();
+          // Keep polling across BUFFERING (-1 / 3) so auto-pause never gets dropped mid-seek!
+          if (state === window.YT.PlayerState.PAUSED || state === window.YT.PlayerState.ENDED) {
+            stopLoopTimers();
+            updatePlayButtonLabel(false);
+            return;
+          }
+          if (state !== window.YT.PlayerState.PLAYING) {
+            return;
+          }
+
+          const now = ytPlayer.getCurrentTime();
+          if (!Number.isFinite(now)) return;
+
+          // Ignore stale pre-seek timestamps briefly right after seekTo()
+          if (seekExpectedAt !== null) {
+            if (Math.abs(now - seekExpectedAt) <= 1.5 || Date.now() >= seekGuardUntil) {
+              seekExpectedAt = null;
+            } else {
+              return;
+            }
+          }
+
+          if (!autoPauseToggle.checked) return;
+
+          if (segmentStopTime === null) {
+            segmentStopTime = inferAutoStopTime(now);
+          }
+
+          if (segmentStopTime !== null && now >= segmentStopTime - 0.08) {
+            ytPlayer.pauseVideo();
+            segmentStopTime = null;
+            stopLoopTimers();
+            updatePlayButtonLabel(false);
+            inputEl.focus();
+          }
+        }, 75);
+      }
+
+      function clearCaptionTimers() {
+        for (const id of captionTimers) clearTimeout(id);
+        captionTimers = [];
+      }
+
+      function disableYouTubeCaptions() {
+        if (!ytPlayer) return;
+        try {
+          if (typeof ytPlayer.setOption === 'function') {
+            ytPlayer.setOption('captions', 'track', {});
+            ytPlayer.setOption('cc', 'track', {});
+          }
+          if (typeof ytPlayer.unloadModule === 'function') {
+            ytPlayer.unloadModule('captions');
+            ytPlayer.unloadModule('cc');
+          }
+        } catch {
+          // Ignore briefly before YouTube caption module initializes.
+        }
+      }
+
+      function scheduleCaptionClear() {
+        clearCaptionTimers();
+        disableYouTubeCaptions();
+        captionTimers.push(setTimeout(disableYouTubeCaptions, 180));
+        captionTimers.push(setTimeout(disableYouTubeCaptions, 650));
+      }
+
+      function applyMuteState() {
+        muteBtn.setAttribute('aria-pressed', String(isMuted));
+        muteBtnLabel.textContent = isMuted ? 'Ovozsiz' : 'Ovoz';
+        videoEl.muted = isMuted;
+        if (ytPlayer && ytReady) {
+          if (isMuted && typeof ytPlayer.mute === 'function') ytPlayer.mute();
+          if (!isMuted && typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+        }
+      }
+
+      function initYouTubeForItem(item) {
+        if (location.protocol === 'file:') {
+          showYouTubeFallback(
+            'YouTube pleyerini ishlatish uchun saytni lokal server orqali oching (http://127.0.0.1:8765/) yoki videoni bevosita YouTube’da ko‘ring.',
+            item.sourceUrl
+          );
+          return;
+        }
+
+        ytFallback.hidden = true;
+        ytWrap.hidden = false;
+
+        ensureYouTubeAPI()
+          .then(() => {
+            if (activeItem.id !== item.id) return;
+            if (ytPlayer && ytReady) {
+              if (ytCurrentVideoId !== item.youtubeId) {
+                ytCurrentVideoId = item.youtubeId;
+                ytPlayer.cueVideoById({ videoId: item.youtubeId, startSeconds: item.cues[currentIndex]?.start || 0 });
+                scheduleCaptionClear();
+              }
+              return;
+            }
+            ytCurrentVideoId = item.youtubeId;
+            ytPlayer = new window.YT.Player('yt-player', {
+              host: 'https://www.youtube-nocookie.com',
+              videoId: item.youtubeId,
+              width: '100%',
+              height: '100%',
+              playerVars: {
+                rel: 0,
+                cc_load_policy: 3,
+                iv_load_policy: 3,
+                controls: 0,
+                disablekb: 1,
+                playsinline: 1,
+                origin: location.origin
+              },
+              events: {
+                onReady: () => {
+                  ytReady = true;
+                  applyMuteState();
+                  scheduleCaptionClear();
+                  if (ytPendingPlay && activeItem.type === 'youtube') {
+                    ytPendingPlay = false;
+                    playCurrentSentence();
+                  }
+                },
+                onApiChange: () => {
+                  scheduleCaptionClear();
+                },
+                onStateChange: (event) => {
+                  if (activeItem.type !== 'youtube') return;
+                  if (event.data === window.YT.PlayerState.PLAYING) {
+                    scheduleCaptionClear();
+                    updatePlayButtonLabel(true);
+                    if (pollTimerId === null) startYouTubeWatcher();
+                  } else if (event.data === window.YT.PlayerState.BUFFERING) {
+                    if (pollTimerId === null) startYouTubeWatcher();
+                  } else if (event.data === window.YT.PlayerState.PAUSED || event.data === window.YT.PlayerState.ENDED) {
+                    clearCaptionTimers();
+                    stopLoopTimers();
+                    updatePlayButtonLabel(false);
+                  }
+                },
+                onError: () => {
+                  showYouTubeFallback(
+                    'Bu videoni sahifa ichida ochib bo‘lmadi. Uni bevosita YouTube’da ko‘rishingiz mumkin.',
+                    item.sourceUrl
+                  );
+                  updatePlayButtonLabel(false);
+                }
+              }
+            });
+          })
+          .catch(() => {
+            showYouTubeFallback(
+              'YouTube pleyeri yuklanmadi (internet aloqasini tekshiring). Videoni YouTube’da ochishingiz mumkin.',
+              item.sourceUrl
+            );
+          });
+      }
+
+      function stopPlayback() {
+        ytPendingPlay = false;
+        seekExpectedAt = null;
+        clearCaptionTimers();
+        stopLoopTimers();
+        segmentStopTime = null;
+        if (activeItem.type === 'video' || activeItem.type === 'local-video') {
+          videoEl.pause();
+        }
+        if (ytPlayer && ytReady && typeof ytPlayer.pauseVideo === 'function') {
+          ytPlayer.pauseVideo();
+        }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        isSpeechPlaying = false;
+        updatePlayButtonLabel(false);
+      }
+
+      function updatePlayButtonLabel(isPlaying) {
+        if (isPlaying) {
+          playBtnLabel.textContent = 'To‘xtatish';
+        } else {
+          playBtnLabel.textContent = currentCue() ? 'Gapni eshitish' : 'Videoni ko‘rish';
+        }
+      }
+
+      function currentCue() {
+        if (!activeItem.cues || !activeItem.cues.length) return null;
+        return activeItem.cues[currentIndex] || null;
+      }
+
+      function pickEnglishVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices.length) return null;
+        return (
+          voices.find((v) => v.lang === 'en-US') ||
+          voices.find((v) => v.lang === 'en-GB') ||
+          voices.find((v) => v.lang.toLowerCase().startsWith('en')) ||
+          null
+        );
+      }
+
+      function watchVideoLoop() {
+        if (videoEl.paused || videoEl.ended) {
+          rafId = null;
+          updatePlayButtonLabel(false);
+          return;
+        }
+        if (autoPauseToggle.checked && segmentStopTime !== null && videoEl.currentTime >= segmentStopTime) {
+          videoEl.pause();
+          videoEl.currentTime = segmentStopTime;
+          segmentStopTime = null;
+          rafId = null;
+          updatePlayButtonLabel(false);
+          inputEl.focus();
+          return;
+        }
+        rafId = requestAnimationFrame(watchVideoLoop);
+      }
+
+      function playCurrentSentence() {
+        const cue = currentCue();
+
+        if (activeItem.type === 'youtube') {
+          if (location.protocol === 'file:') {
+            initYouTubeForItem(activeItem);
+            return;
+          }
+          if (!ytPlayer || !ytReady) {
+            ytPendingPlay = true;
+            initYouTubeForItem(activeItem);
+            return;
+          }
+          const state = ytPlayer.getPlayerState();
+          if (state === window.YT.PlayerState.PLAYING) {
+            stopPlayback();
+            return;
+          }
+          applyPlaybackRate(Number(speedSelect.value) || 1);
+          if (cue) {
+            seekExpectedAt = cue.start;
+            seekGuardUntil = Date.now() + 2000;
+            ytPlayer.seekTo(cue.start, true);
+            segmentStopTime = autoPauseToggle.checked ? cue.end : null;
+          } else {
+            seekExpectedAt = null;
+            segmentStopTime = null;
+          }
+          ytPlayer.playVideo();
+          updatePlayButtonLabel(true);
+          startYouTubeWatcher();
+          return;
+        }
+
+        if (activeItem.type === 'speech') {
+          if (!cue) return;
+          if (!('speechSynthesis' in window)) {
+            audioState.textContent = 'Brauzeringiz ovoz sintezini qo‘llamaydi. Video yuklab sinashingiz mumkin.';
+            return;
+          }
+          if (isSpeechPlaying) {
+            stopPlayback();
+            audioState.textContent = 'To‘xtatildi';
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cue.text);
+          utter.lang = 'en-US';
+          utter.rate = Number(speedSelect.value) || 1;
+          const voice = pickEnglishVoice();
+          if (voice) utter.voice = voice;
+
+          utter.onstart = () => {
+            isSpeechPlaying = true;
+            audioState.textContent = 'Tinglanmoqda...';
+            updatePlayButtonLabel(true);
+          };
+          utter.onend = () => {
+            isSpeechPlaying = false;
+            audioState.textContent = 'Yozishga tayyor';
+            updatePlayButtonLabel(false);
+          };
+          utter.onerror = () => {
+            isSpeechPlaying = false;
+            audioState.textContent = 'Ovoz chiqishida xato — qayta urinib ko‘ring';
+            updatePlayButtonLabel(false);
+          };
+
+          window.speechSynthesis.speak(utter);
+          return;
+        }
+
+        // Real video mode
+        if (!videoEl.paused) {
+          stopPlayback();
+          return;
+        }
+
+        videoEl.playbackRate = Number(speedSelect.value) || 1;
+
+        if (cue) {
+          videoEl.currentTime = cue.start;
+          segmentStopTime = autoPauseToggle.checked ? cue.end : null;
+        } else {
+          segmentStopTime = null;
+        }
+
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              updatePlayButtonLabel(true);
+              rafId = requestAnimationFrame(watchVideoLoop);
+            })
+            .catch(() => {
+              updatePlayButtonLabel(false);
+            });
+        } else {
+          updatePlayButtonLabel(true);
+          rafId = requestAnimationFrame(watchVideoLoop);
+        }
+      }
+
+      /* ============================================================
+         Rendering
+         ============================================================ */
+      function renderCatalog() {
+        catalogListEl.replaceChildren();
+
+        for (const item of sessionItems) {
+          const li = document.createElement('li');
+          li.className = 'catalog-item';
+
+          const tag = document.createElement('span');
+          tag.className = 'catalog-tag';
+          tag.textContent = item.tag;
+
+          const nameWrap = document.createElement('div');
+          const name = document.createElement('p');
+          name.className = 'catalog-name';
+          name.textContent = item.title;
+          const sub = document.createElement('span');
+          sub.className = 'catalog-sub';
+          sub.textContent = item.subtitle;
+          nameWrap.append(name, sub);
+
+          const level = document.createElement('span');
+          level.className = 'catalog-detail';
+          level.textContent = item.level;
+
+          const duration = document.createElement('span');
+          duration.className = 'catalog-detail';
+          duration.textContent = item.type === 'local-video' || item.type === 'video'
+            ? `${item.cues.length} gap`
+            : item.duration;
+
+          li.append(tag, nameWrap, level, duration);
+
+          if (item.playable) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = item.id === activeItem.id ? 'btn btn-dark-primary' : 'btn btn-dark-outline';
+            btn.textContent = item.id === activeItem.id ? 'Ochiq' : 'Ochish';
+            btn.addEventListener('click', () => {
+              loadItem(item);
+              document.getElementById('mashq').scrollIntoView({ behavior: 'smooth' });
+            });
+            li.append(btn);
+          } else {
+            const status = document.createElement('span');
+            status.className = 'catalog-status';
+            status.textContent = 'Kutilmoqda';
+            li.append(status);
+          }
+
+          catalogListEl.append(li);
+        }
+      }
+
+      function renderCueList() {
+        const total = activeItem.cues.length;
+        cueDisclosureSummary.textContent = total > 0
+          ? `Gaplar ro‘yxati (${total})`
+          : 'Gaplar ro‘yxati (hali kiritilmagan)';
+        cueListEl.replaceChildren();
+
+        if (!total) {
+          const li = document.createElement('li');
+          const msg = document.createElement('p');
+          msg.style.padding = '0.75rem 0.5rem';
+          msg.style.color = 'var(--ink-muted)';
+          msg.style.fontSize = '0.9375rem';
+          msg.textContent = 'Gaplar hali qo‘shilmagan. Yuqoridagi “Gaplarni tahrirlash” tugmasidan vaqtlarni belgilang.';
+          li.append(msg);
+          cueListEl.append(li);
+          return;
+        }
+
+        activeItem.cues.forEach((cue, idx) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cue-jump';
+          if (idx === currentIndex) btn.setAttribute('aria-current', 'true');
+
+          const left = document.createElement('span');
+          left.textContent = `${idx + 1}-gap`;
+
+          const time = document.createElement('span');
+          time.className = 'cue-jump-time';
+          if (activeItem.type === 'speech') {
+            time.textContent = 'Ovozli namuna';
+          } else {
+            time.textContent = `${formatTime(cue.start)} – ${formatTime(cue.end)}`;
+          }
+
+          const status = document.createElement('span');
+          const isDone = completedMap.has(idx);
+          status.className = isDone ? 'cue-jump-status is-done' : 'cue-jump-status';
+          status.textContent = isDone ? '✓ Bajarildi' : (idx === currentIndex ? 'Hozirgi' : 'Yozilmagan');
+
+          btn.append(left, time, status);
+          btn.addEventListener('click', () => {
+            goToSentence(idx, false);
+          });
+
+          li.append(btn);
+          cueListEl.append(li);
+        });
+      }
+
+      function renderProgress() {
+        const total = activeItem.cues.length;
+        const done = completedMap.size;
+        progressBar.max = Math.max(1, total);
+        progressBar.value = total ? done : 0;
+        progressText.textContent = total ? `${done} / ${total} bajarildi` : 'Subtitr kutilmoqda';
+      }
+
+      function renderStudioHeader() {
+        const total = activeItem.cues.length;
+        activeTitleEl.textContent = `${activeItem.tag} ${activeItem.title}`;
+        activeModeEl.textContent = activeItem.type === 'speech'
+          ? 'Ovozli mashq'
+          : activeItem.type === 'youtube'
+            ? 'YouTube · rasmiy treyler'
+            : 'Video mashq';
+        activeCounterEl.textContent = total ? `${currentIndex + 1} / ${total}` : '0 gap';
+
+        if (activeItem.type === 'youtube' && activeItem.sourceUrl) {
+          activeSourceLink.href = activeItem.sourceUrl;
+          activeSourceLink.hidden = false;
+        } else {
+          activeSourceLink.hidden = true;
+        }
+
+        if (activeItem.type === 'speech') {
+          mediaStage.classList.add('is-audio');
+          mediaStage.classList.remove('is-video');
+          videoEl.hidden = true;
+          ytWrap.hidden = true;
+          ytFallback.hidden = true;
+          audioStage.hidden = false;
+          audioCounter.textContent = `${pad2(currentIndex + 1)} / ${pad2(total)}`;
+          audioCaption.textContent = '“Gapni eshitish” tugmasini bosing va eshitgan gapingizni pastga ingliz tilida yozing.';
+          audioState.textContent = 'Eshitishga tayyor';
+          openCuesBtn.hidden = true;
+        } else if (activeItem.type === 'youtube') {
+          mediaStage.classList.remove('is-audio');
+          mediaStage.classList.add('is-video');
+          videoEl.hidden = true;
+          audioStage.hidden = true;
+          openCuesBtn.hidden = false;
+        } else {
+          mediaStage.classList.remove('is-audio');
+          mediaStage.classList.add('is-video');
+          videoEl.hidden = false;
+          ytWrap.hidden = true;
+          ytFallback.hidden = true;
+          audioStage.hidden = true;
+          openCuesBtn.hidden = false;
+        }
+
+        prevBtn.disabled = total === 0 || currentIndex === 0;
+        nextBtn.disabled = total === 0 || currentIndex >= total - 1;
+        playBtn.disabled = activeItem.type === 'speech' && total === 0;
+        checkBtn.disabled = total === 0;
+        hintBtn.disabled = total === 0;
+        revealBtn.disabled = total === 0;
+        updatePlayButtonLabel(false);
+        renderCueList();
+        renderProgress();
+      }
+
+      function resetAttemptUI() {
+        hintWordCount = 0;
+        answerRevealed = false;
+        lastCheckPerfect = false;
+        lastCheckedText = '';
+        hintBox.hidden = true;
+        hintBox.textContent = '';
+        feedbackPanel.hidden = true;
+        feedbackPanel.className = 'feedback-panel';
+        diffLine.replaceChildren();
+        answerRow.hidden = true;
+        answerText.textContent = '';
+        revealBtn.textContent = 'Javobni ko‘rish';
+        checkBtn.textContent = 'Tekshirish';
+      }
+
+      function loadItem(item) {
+        stopPlayback();
+        activeItem = item;
+        currentIndex = 0;
+
+        // Restore any user-adjusted cue timestamps saved locally
+        const customCues = storageGet('cues:' + item.id, null);
+        if (Array.isArray(customCues) && customCues.length) {
+          item.cues = customCues;
+        }
+
+        const saved = storageGet('progress:' + item.id, []);
+        completedMap = new Set(Array.isArray(saved) ? saved.filter((i) => i < item.cues.length) : []);
+
+        if (item.type === 'local-video' && item.src) {
+          videoEl.src = item.src;
+          videoEl.load();
+        } else if (item.type === 'video' && item.video) {
+          videoEl.src = item.video;
+          videoEl.load();
+        } else {
+          videoEl.removeAttribute('src');
+        }
+
+        inputEl.value = '';
+        resetAttemptUI();
+        renderStudioHeader();
+        renderCatalog();
+
+        if (item.type === 'youtube') {
+          initYouTubeForItem(item);
+        }
+      }
+
+      function goToSentence(idx, autoPlay) {
+        const total = activeItem.cues.length;
+        if (!total) return;
+        stopPlayback();
+        currentIndex = Math.max(0, Math.min(total - 1, idx));
+        if (activeItem.type === 'youtube' && ytPlayer && ytReady && activeItem.cues[currentIndex]) {
+          ytPlayer.seekTo(activeItem.cues[currentIndex].start, true);
+        } else if (activeItem.type !== 'speech' && activeItem.cues[currentIndex]) {
+          videoEl.currentTime = activeItem.cues[currentIndex].start;
+        }
+        inputEl.value = '';
+        resetAttemptUI();
+        renderStudioHeader();
+        if (autoPlay) {
+          playCurrentSentence();
+        } else {
+          inputEl.focus();
+        }
+      }
+
+      function saveProgress() {
+        storageSet('progress:' + activeItem.id, Array.from(completedMap));
+      }
+
+      /* ============================================================
+         Checking, Hints, Answer Reveal
+         ============================================================ */
+      function renderDiffTokens(diffResult, revealAll) {
+        diffLine.replaceChildren();
+
+        for (const item of diffResult) {
+          const span = document.createElement('span');
+          span.className = 'tok';
+
+          if (item.type === 'ok') {
+            span.classList.add('tok-ok');
+            span.textContent = item.expected;
+          } else if (item.type === 'miss') {
+            if (revealAll) {
+              span.classList.add('tok-reveal');
+              span.textContent = item.expected;
+            } else {
+              span.classList.add('tok-miss');
+              const mask = item.expected.replace(/[a-z0-9]/gi, '_');
+              span.textContent = mask || '___';
+              span.setAttribute('aria-label', 'tushib qolgan so‘z');
+            }
+          } else if (item.type === 'extra') {
+            span.classList.add('tok-extra');
+            span.textContent = item.actual;
+          }
+
+          diffLine.append(span);
+        }
+      }
+
+      function handleCheck() {
+        const cue = currentCue();
+        if (!cue) return;
+
+        // If the previous check was perfect, Enter / Next advances smoothly
+        if (lastCheckPerfect && currentIndex < activeItem.cues.length - 1) {
+          goToSentence(currentIndex + 1, false);
+          return;
+        }
+
+        const userText = inputEl.value.trim();
+        if (inputEl.value !== userText) {
+          inputEl.value = userText;
+        }
+        if (!userText) {
+          feedbackPanel.hidden = false;
+          feedbackPanel.className = 'feedback-panel is-warn';
+          feedbackSummary.textContent = 'Avval eshitgan gapingizni yozing.';
+          diffLine.replaceChildren();
+          answerRow.hidden = true;
+          return;
+        }
+
+        const strict = strictToggle.checked;
+        const comparison = compareSentences(cue.text, userText, strict);
+
+        feedbackPanel.hidden = false;
+        feedbackPanel.className = comparison.perfect
+          ? 'feedback-panel is-ok'
+          : 'feedback-panel is-partial';
+
+        if (comparison.perfect) {
+          feedbackSummary.textContent = `✓ To‘g‘ri! (${comparison.matched} / ${comparison.total} so‘z mos keldi)`;
+          completedMap.add(currentIndex);
+          saveProgress();
+          renderCueList();
+          renderProgress();
+          lastCheckPerfect = true;
+          lastCheckedText = userText;
+          checkBtn.textContent = currentIndex < activeItem.cues.length - 1 ? 'Keyingi gap' : 'Tekshirish';
+        } else {
+          feedbackSummary.textContent = `${comparison.matched} / ${comparison.total} so‘z mos keldi (${comparison.pct}%). Chizilgan joylarni qayta tinglab ko‘ring.`;
+          lastCheckPerfect = false;
+          lastCheckedText = userText;
+          checkBtn.textContent = 'Tekshirish';
+        }
+
+        renderDiffTokens(comparison.result, answerRevealed);
+
+        if (answerRevealed) {
+          answerRow.hidden = false;
+          answerText.textContent = cue.text;
+        } else {
+          answerRow.hidden = true;
+        }
+      }
+
+      function handleHint() {
+        const cue = currentCue();
+        if (!cue) return;
+        const words = cue.text.split(/\s+/).filter(Boolean);
+        hintWordCount = Math.min(words.length, hintWordCount + 1);
+        hintBox.hidden = false;
+        hintBox.textContent = `Yordam (${hintWordCount}/${words.length} so‘z): ${words.slice(0, hintWordCount).join(' ')}`;
+      }
+
+      function handleRevealToggle() {
+        const cue = currentCue();
+        if (!cue) return;
+        answerRevealed = !answerRevealed;
+        revealBtn.textContent = answerRevealed ? 'Javobni yashirish' : 'Javobni ko‘rish';
+
+        if (answerRevealed) {
+          feedbackPanel.hidden = false;
+          answerRow.hidden = false;
+          answerText.textContent = cue.text;
+          if (!inputEl.value.trim()) {
+            feedbackPanel.className = 'feedback-panel';
+            feedbackSummary.textContent = 'Asl gap ko‘rsatildi.';
+            diffLine.replaceChildren();
+          } else {
+            const comparison = compareSentences(cue.text, inputEl.value.trim(), strictToggle.checked);
+            renderDiffTokens(comparison.result, true);
+          }
+        } else {
+          answerRow.hidden = true;
+          if (inputEl.value.trim()) {
+            const comparison = compareSentences(cue.text, inputEl.value.trim(), strictToggle.checked);
+            renderDiffTokens(comparison.result, false);
+          } else {
+            feedbackPanel.hidden = true;
+          }
+        }
+      }
+
+      /* ============================================================
+         Upload Dialog & Subtitle Editor Dialog
+         ============================================================ */
+      function openUploadModal() {
+        uploadError.hidden = true;
+        uploadError.textContent = '';
+        uploadDialog.showModal();
+      }
+
+      document.getElementById('open-upload-btn').addEventListener('click', openUploadModal);
+      document.getElementById('library-upload-btn').addEventListener('click', openUploadModal);
+      document.getElementById('close-upload-btn').addEventListener('click', () => uploadDialog.close());
+      document.getElementById('cancel-upload-btn').addEventListener('click', () => uploadDialog.close());
+
+      uploadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        uploadError.hidden = true;
+
+        const file = uploadVideoInput.files && uploadVideoInput.files[0];
+        if (!file) {
+          uploadError.hidden = false;
+          uploadError.textContent = 'Avval kompyuteringizdan video faylini tanlang.';
+          return;
+        }
+
+        let subContent = uploadSubText.value.trim();
+        const subFile = uploadSubInput.files && uploadSubInput.files[0];
+        if (subFile) {
+          subContent = await subFile.text();
+        }
+
+        const customTitle = uploadTitleInput.value.trim() || file.name.replace(/\.[^.]+$/, '');
+        const itemId = 'local-' + file.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+        if (objectUrl) {
+          URL.revokeObjectURL(objectUrl);
+          objectUrl = null;
+        }
+        objectUrl = URL.createObjectURL(file);
+
+        const savedCues = storageGet('cues:' + itemId, null);
+        const parsedCues = subContent ? parseSubtitles(subContent) : (Array.isArray(savedCues) ? savedCues : []);
+
+        const newItem = {
+          id: itemId,
+          tag: '[YUKLANGAN]',
+          title: customTitle,
+          subtitle: file.name,
+          level: 'Shaxsiy video',
+          duration: `${parsedCues.length} gap`,
+          type: 'local-video',
+          playable: true,
+          src: objectUrl,
+          cues: parsedCues
+        };
+
+        const existingIdx = sessionItems.findIndex((i) => i.id === itemId);
+        if (existingIdx !== -1) {
+          sessionItems[existingIdx] = newItem;
+        } else {
+          sessionItems.unshift(newItem);
+        }
+
+        uploadDialog.close();
+        uploadForm.reset();
+        loadItem(newItem);
+        document.getElementById('mashq').scrollIntoView({ behavior: 'smooth' });
+
+        if (!parsedCues.length) {
+          openCuesEditor();
+        }
+      });
+
+      /* Cue Editor Dialog */
+      function createEditorRow(cue = { start: 0, end: 3, text: '' }) {
+        const row = document.createElement('div');
+        row.className = 'cue-editor-row';
+
+        const startInput = document.createElement('input');
+        startInput.type = 'number';
+        startInput.step = '0.1';
+        startInput.min = '0';
+        startInput.value = cue.start;
+        startInput.setAttribute('aria-label', 'Boshlash vaqti (soniya)');
+
+        const endInput = document.createElement('input');
+        endInput.type = 'number';
+        endInput.step = '0.1';
+        endInput.min = '0';
+        endInput.value = cue.end;
+        endInput.setAttribute('aria-label', 'Tugash vaqti (soniya)');
+
+        const textInput = document.createElement('input');
+        textInput.type = 'text';
+        textInput.lang = 'en';
+        textInput.className = 'cue-edit-text';
+        textInput.value = cue.text;
+        textInput.placeholder = 'Gap matni (inglizcha)';
+        textInput.setAttribute('aria-label', 'Gap matni');
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn btn-ghost';
+        removeBtn.textContent = 'O‘chirish';
+        removeBtn.addEventListener('click', () => row.remove());
+
+        row.append(startInput, endInput, textInput, removeBtn);
+        return row;
+      }
+
+      function openCuesEditor() {
+        const now = getCurrentMediaTime();
+        cuesVideoTime.textContent = `Joriy vaqt: ${formatTimeDetailed(now)}`;
+        cueEditorList.replaceChildren();
+        const list = activeItem.cues.length
+          ? activeItem.cues
+          : [{ start: 0, end: Number(Math.max(3, now || 3).toFixed(1)), text: '' }];
+        for (const cue of list) {
+          cueEditorList.append(createEditorRow(cue));
+        }
+        cuesDialog.showModal();
+      }
+
+      openCuesBtn.addEventListener('click', openCuesEditor);
+      document.getElementById('close-cues-btn').addEventListener('click', () => cuesDialog.close());
+      document.getElementById('cancel-cues-btn').addEventListener('click', () => cuesDialog.close());
+
+      document.getElementById('add-cue-row-btn').addEventListener('click', () => {
+        const rows = cueEditorList.querySelectorAll('.cue-editor-row');
+        let nextStart = Number(getCurrentMediaTime().toFixed(1));
+        if (rows.length) {
+          const lastEnd = Number(rows[rows.length - 1].querySelectorAll('input')[1].value);
+          if (Number.isFinite(lastEnd) && lastEnd > nextStart) nextStart = lastEnd;
+        }
+        cueEditorList.append(createEditorRow({
+          start: Number(nextStart.toFixed(1)),
+          end: Number((nextStart + 3).toFixed(1)),
+          text: ''
+        }));
+      });
+
+      document.getElementById('save-cues-btn').addEventListener('click', () => {
+        const rows = cueEditorList.querySelectorAll('.cue-editor-row');
+        const nextCues = [];
+        for (const row of rows) {
+          const inputs = row.querySelectorAll('input');
+          const start = Number(inputs[0].value);
+          const end = Number(inputs[1].value);
+          const text = inputs[2].value.trim();
+          if (Number.isFinite(start) && Number.isFinite(end) && end > start && text) {
+            nextCues.push({ start: Number(start.toFixed(2)), end: Number(end.toFixed(2)), text });
+          }
+        }
+        activeItem.cues = nextCues;
+        storageSet('cues:' + activeItem.id, nextCues);
+        currentIndex = 0;
+        completedMap = new Set();
+        saveProgress();
+        resetAttemptUI();
+        renderStudioHeader();
+        renderCatalog();
+        cuesDialog.close();
+      });
+
+      /* Light-dismiss fallback for browsers without <dialog closedby> */
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dlg.addEventListener('pointerdown', (e) => {
+            pressedOutside = outside(e, dlg);
+          });
+          dlg.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e, dlg)) dlg.close();
+          });
+        }
+      }
+
+      /* ============================================================
+         Event Listeners & Keyboard Shortcuts (IME-safe)
+         ============================================================ */
+      playBtn.addEventListener('click', playCurrentSentence);
+      prevBtn.addEventListener('click', () => goToSentence(currentIndex - 1, false));
+      nextBtn.addEventListener('click', () => goToSentence(currentIndex + 1, false));
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        applyMuteState();
+      });
+      hintBtn.addEventListener('click', handleHint);
+      revealBtn.addEventListener('click', handleRevealToggle);
+
+      speedSelect.addEventListener('change', () => {
+        applyPlaybackRate(Number(speedSelect.value) || 1);
+      });
+
+      strictToggle.addEventListener('change', () => {
+        if (!feedbackPanel.hidden && inputEl.value.trim()) {
+          handleCheck();
+        }
+      });
+
+      videoEl.addEventListener('ended', () => {
+        stopPlayback();
+      });
+
+      videoEl.addEventListener('pause', () => {
+        stopLoopTimers();
+        updatePlayButtonLabel(false);
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        handleCheck();
+      });
+
+      // IME-safe Enter-to-submit inside textarea
+      inputEl.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          if (event.isComposing || event.keyCode === 229) {
+            return;
+          }
+          form.requestSubmit();
+        }
+      });
+
+      // Clear "perfect" advance state only if user actually changes their answer text
+      inputEl.addEventListener('input', () => {
+        if (lastCheckPerfect && inputEl.value.trim() !== lastCheckedText) {
+          lastCheckPerfect = false;
+          checkBtn.textContent = 'Tekshirish';
+        }
+      });
+
+      // Conflict-free Alt shortcuts while typing
+      document.addEventListener('keydown', (event) => {
+        if (uploadDialog.open || cuesDialog.open) return;
+        if (!event.altKey || event.ctrlKey || event.metaKey) return;
+        const code = event.code;
+        if (code === 'KeyR') {
+          event.preventDefault();
+          playCurrentSentence();
+        } else if (code === 'KeyH') {
+          event.preventDefault();
+          handleHint();
+        } else if (code === 'KeyN') {
+          event.preventDefault();
+          if (currentIndex < activeItem.cues.length - 1) {
+            goToSentence(currentIndex + 1, false);
+          }
+        }
+      });
+
+      // Initialize voices silently on browsers that load them lazily
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+
+      // Initial render
+      loadItem(activeItem);
+    })();
+  </script>
+</body>
+</html>
